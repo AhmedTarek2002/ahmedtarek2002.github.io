@@ -1,6 +1,6 @@
 /* Apex service worker — generated at build time */
-const CACHE = "apex-178a3f43b5";
-const PRECACHE = ["/","/assets/CountUp-FOw6k3pr.js","/assets/Disclosure-9nKWNOaE.js","/assets/Segmented-OwXShPqL.js","/assets/StatusBadge-DoT42oeu.js","/assets/cairo-arabic-wght-normal-CJWMIGCx.woff2","/assets/cairo-latin-wght-normal-PfPtmrPZ.woff2","/assets/calculator-CmHiunvB.js","/assets/calculator-Y__HJFGo.js","/assets/download-D3Fe9eCr.js","/assets/foods-B1cxP2Sr.js","/assets/index-CIuTKWbF.css","/assets/index-DCoILkqp.js","/assets/nutrition-B1dUYPGH.js","/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2","/assets/profile-D0Ef5yvf.js","/assets/program-DKYGh243.js","/assets/reports-DqNVbkZv.js","/assets/review-D3Xb5gz7.js","/assets/routes-XHWui638.js","/assets/salad-DeLfzhs5.js","/assets/scale-BWlqMPbk.js","/assets/text-CSgY3xdG.js","/assets/useData-E7pwao20.js","/assets/useExportImage-DKp6P1vl.js","/favicon.svg","/icons/apple-touch-icon.png","/icons/icon-192.png","/icons/icon-512.png","/manifest.webmanifest"];
+const CACHE = "apex-0c6f34c39f";
+const PRECACHE = ["/","/assets/CountUp-_zEDnclM.js","/assets/Disclosure-DYaVC8AZ.js","/assets/Segmented-CIagSiET.js","/assets/StatusBadge-BVqVOUDN.js","/assets/cairo-arabic-wght-normal-CJWMIGCx.woff2","/assets/cairo-latin-wght-normal-PfPtmrPZ.woff2","/assets/calculator-BaAEryy7.js","/assets/calculator-DnqG2wEv.js","/assets/download-wD1cY8U3.js","/assets/foods-Dg1ulFmd.js","/assets/index-CRkUS7kq.css","/assets/index-DygDAttb.js","/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2","/assets/profile-CDhrp1Rg.js","/assets/program-DzZaqrB3.js","/assets/reports-DetCZ-yt.js","/assets/review-CnEoZPju.js","/assets/routes-BX53gOHa.js","/assets/salad-BzBwfUn6.js","/assets/scale-DP-mDnms.js","/assets/text-CDFaqr3d.js","/assets/useExportImage-D0dkX-0c.js","/favicon.svg","/icons/apple-touch-icon.png","/icons/icon-192.png","/icons/icon-512.png","/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -14,9 +14,14 @@ self.addEventListener("install", (event) => {
             }),
           ),
         ),
-      )
-      .then(() => self.skipWaiting()),
+      ),
   );
+});
+
+// A new version waits until the app asks it to take over (the "Update" button).
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
+  if (event.data?.type === "HAS") event.ports[0]?.postMessage(event.data.urls.every((u) => PRECACHE.includes(u)));
 });
 
 self.addEventListener("activate", (event) => {
@@ -37,7 +42,11 @@ self.addEventListener("fetch", (event) => {
   // App navigations: network first, fall back to the cached shell when offline.
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req).catch(() => caches.match("/", { ignoreVary: true }).then((r) => r || Response.error())),
+      // "no-cache" asks the server each time: a page held by the browser's own cache could
+      // point at files that the latest upload no longer has.
+      fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).catch(() =>
+        caches.match("/", { ignoreVary: true }).then((r) => r || Response.error()),
+      ),
     );
     return;
   }
