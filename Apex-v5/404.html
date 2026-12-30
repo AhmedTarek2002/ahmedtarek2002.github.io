@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <title>Apex</title>
+    <meta
+      name="description"
+      content="Apex — track calories, macros, micros, weight and daily habits."
+    />
+    <meta name="application-name" content="Apex" />
+    <meta name="author" content="Apex" />
+
+    <!-- Installable PWA -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#f3f8ff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Apex" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+
+    <meta property="og:title" content="Apex" />
+    <meta property="og:description" content="Track calories, macros, micros, weight and daily habits." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Apply the saved theme before first paint to avoid a light/dark flash. -->
+    <script>
+      try {
+        var t = localStorage.getItem("apex.theme") || localStorage.getItem("macrooz.theme");
+        if (t === "dark") {
+          document.documentElement.classList.add("dark");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0e1726");
+        }
+      } catch (e) {}
+    </script>
+    <style>html{background:#f3f8ff}html.dark{background:#0e1726}#boot{justify-content:center;align-items:center;display:flex;position:fixed;inset:0}#boot i{border:4px solid #508ce633;border-top-color:#3b8cf5;border-radius:50%;width:38px;height:38px;animation:.8s linear infinite bs}@keyframes bs{to{transform:rotate(360deg)}}</style>
+    <script type="module" crossorigin src="/assets/index-DtI0eHtB.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BVtIIf5K.css">
+    <link rel="stylesheet" href="/assets/apex.css">
+  </head>
+  <body>
+    <div id="root"><div id="boot"><i></i></div></div>
+  </body>
+</html>
