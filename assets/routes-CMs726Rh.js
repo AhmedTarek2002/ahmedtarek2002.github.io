@@ -197,10 +197,10 @@ t.length>0 &&
                 z.div,
                 {
                   layout: `position`,
-                  initial: { opacity: 0, y: 8, scale: 0.97 },
-                  animate: { opacity: 1, y: 0, scale: 1 },
-                  exit: { opacity: 0, x: -16, scale: 0.97 },
-                  transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+initial: { opacity: 0, y: 10, scale: 0.975 },
+ animate: { opacity: 1, y: 0, scale: 1 },
+ exit: { opacity: 0, x: -14, scale: 0.98 },
+ transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] },
                   children: Q.jsx(sg, {
                     log: e,
                     onUpdateGrams: i,
@@ -257,7 +257,7 @@ function e_({
   meal: e,
   open: t,
   onOpenChange: n,
-onAdd:i,mealLogs=[],onRemove,busy,
+  onAdd:i, busy,
   editLog: a,
   onUpdate: o,
   profileId: s,
@@ -311,14 +311,21 @@ onAdd:i,mealLogs=[],onRemove,busy,
       n(e), e || (N(), m(``), g(`All`));
     },
 
-I=async(stay=false)=>{
- if(!_||w<=0||busy)return
- setError("");if(C&&o){try{await o(_,w);F(false)}catch{setError("Could not update item. Try again.")}return}
- try{
- await i(_,w)
- if(stay){N();m("");g("All")}else F(false)
- }catch{setError("Could not add food. Try again.")}
-},
+    I = async () => {
+      if (!_ || w <= 0 || busy) return;
+      if (!C) {
+        i(_, w);
+        F(false);
+        return;
+      }
+      setError("");
+      try {
+        await o(_, w);
+        F(false);
+      } catch {
+        setError("Could not update item. Try again.");
+      }
+    },
 
 
     te = _ ? w / 100 : 1,
@@ -332,9 +339,8 @@ I=async(stay=false)=>{
       : [];
 return Q.jsx(ApexDialog,{message:error,onDismiss:()=>F(false),
  title:[T[e].icon," ",C?"Edit · ":"Add to ",T[e].label],
- footer:_?Q.jsxs("div",{className:"add-actions",children:[
-                     Q.jsxs(`button`, {
-                      onClick: ()=>I(false),
+footer: _ &&                      Q.jsxs(`button`, {
+                      onClick: I,
                       disabled: busy||w <= 0,
                       className: `press flex w-full items-center justify-center gap-2 rounded-xl gradient-hero py-3.5 font-bold text-primary-foreground disabled:opacity-50`,
                       children: [
@@ -346,12 +352,6 @@ return Q.jsx(ApexDialog,{message:error,onDismiss:()=>F(false),
                         `g`,
                       ],
                     }),
- !C&&Q.jsx("button",{disabled:busy||w<=0,onClick:()=>I(true),className:"rounded-xl border bg-card font-semibold",children:"Add & continue"})]}):
- !C&&mealLogs.length>0&&Q.jsxs("div",{className:"meal-receipt",children:[
- Q.jsx("div",{className:"logged-list","aria-label":"Logged items",children:mealLogs.map(log=>Q.jsxs("div",{children:[
- foodIcon(log.food_snapshot.icon),Q.jsx("span",{dir:"auto",className:"truncate",children:log.food_snapshot.name}),
- G(log.grams,1)+"g",Q.jsx("button",{type:"button","aria-label":"Remove "+log.food_snapshot.name,disabled:busy,onClick:()=>onRemove(log.id),children:"×"})]},log.id))}),
- Q.jsx("button",{onClick:()=>F(false),className:"rounded-xl gradient-hero text-primary-foreground font-bold",children:"Done"})]}),
  children:_?Q.jsxs("div",{className:"apex-body portion",
 
 
@@ -2285,7 +2285,7 @@ function n4() {
     W = t;
   if (!W || !n) return null;
   let at = (e, t, r) => {
-return P.mutateAsync({
+P.mutate({
         id: dt(),
         profile_id: n,
         food_id: e.id,
@@ -2294,7 +2294,7 @@ return P.mutateAsync({
         grams: t,
         position: H[r]?.length ?? 0,
         food_snapshot: R(e),
-}).then(()=>U.success("Added "+e.name));
+},{onSuccess:()=>U.success("Added "+e.name)});
 
     },
     st = (e) => {
@@ -2619,7 +2619,7 @@ saveFailed:ae.isError,pending:ae.isPending,onSave: (e,done)=>ae.mutate(e,{
           meal: f,
           open: !!f,
           onOpenChange: (e) => !e && p(null),
-mealLogs:H[f]||[],onRemove:id=>ee.mutate(id),busy:P.isPending||ee.isPending,onAdd:(e,t)=>at(e,t,f),
+busy:P.isPending, onAdd:(e,t)=>at(e,t,f),
           profileId: n,
           onApplyTemplate: G,
         }),

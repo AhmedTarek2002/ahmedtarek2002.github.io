@@ -1,6 +1,6 @@
-import {foodIcon} from "./apex-icons.js";
-import {IconPicker} from "./apex-picker.js";
-import {ApexDialog} from "./apex-dialog.js";
+import { foodIcon } from "./apex-icons.js";
+import { IconPicker } from "./apex-picker.js";
+import { ApexDialog } from "./apex-dialog.js";
 import {
   Gt as e,
   I as t,
@@ -142,10 +142,10 @@ function E() {
                 l.div,
                 {
                   layout: `position`,
-                  initial: { opacity: 0, scale: 0.98 },
-                  animate: { opacity: 1, scale: 1 },
-                  exit: { opacity: 0, scale: 0.96 },
-                  transition: { duration: 0.2 },
+                  initial: { opacity: 0, scale: 0.98, y: 7 },
+                  animate: { opacity: 1, scale: 1, y: 0 },
+                  exit: { opacity: 0, scale: 0.97 },
+                  transition: { duration: 0.23, ease: [0.22, 1, 0.36, 1] },
                   className: `flex items-center gap-3 rounded-xl border bg-card p-2.5 shadow-card`,
                   children: [
                     w.jsx(`span`, {
@@ -220,19 +220,22 @@ function E() {
       }),
       O &&
         w.jsx(D, {
-          saving:u.isPending||h.isPending,food: O === `new` ? null : O,
+          saving: u.isPending || h.isPending,
+          food: O === `new` ? null : O,
           onClose: () => k(null),
-          onSave: (e,fail) => {
+          onSave: (e, fail) => {
             O === `new`
               ? u.mutate(e, {
-onError:()=>fail("Could not add food"),onSuccess:()=>{
+                  onError: () => fail("Could not add food"),
+                  onSuccess: () => {
                     f.success(`Food added`), k(null);
                   },
                 })
               : h.mutate(
                   { id: O.id, ...e },
                   {
-onError:()=>fail("Could not update food"),onSuccess:()=>{
+                    onError: () => fail("Could not update food"),
+                    onSuccess: () => {
                       f.success(`Food updated`), k(null);
                     },
                   },
@@ -243,7 +246,8 @@ onError:()=>fail("Could not update food"),onSuccess:()=>{
   });
 }
 function D({ saving, food: t, onClose: i, onSave: a }) {
-  const [error,setError]=C.useState("");let [o, s] = C.useState({
+  const [error, setError] = C.useState("");
+  let [o, s] = C.useState({
       name: t?.name ?? ``,
       category: t?.category ?? `Other`,
       icon: t?.icon ?? `🍽️`,
@@ -267,20 +271,24 @@ function D({ saving, food: t, onClose: i, onSave: a }) {
     }),
     u = () => {
       if (!o.name.trim()) return setError("Name is required");
-      setError("");let e = {};
+      setError("");
+      let e = {};
       for (let [t, n] of Object.entries(c)) n !== `` && (e[t] = Number(n));
-      a({
-        name: o.name.trim(),
-        category: o.category,
-        icon: o.icon,
-        calories: Number(o.calories) || 0,
-        protein: Number(o.protein) || 0,
-        carbs: Number(o.carbs) || 0,
-        fat: Number(o.fat) || 0,
-        fiber: Number(o.fiber) || 0,
-        omega3: Number(o.omega3) || 0,
-        micros: e,
-      },setError);
+      a(
+        {
+          name: o.name.trim(),
+          category: o.category,
+          icon: o.icon,
+          calories: Number(o.calories) || 0,
+          protein: Number(o.protein) || 0,
+          carbs: Number(o.carbs) || 0,
+          fat: Number(o.fat) || 0,
+          fiber: Number(o.fiber) || 0,
+          omega3: Number(o.omega3) || 0,
+          micros: e,
+        },
+        setError,
+      );
     },
     d = (e, t, n = `g`) =>
       w.jsxs(`label`, {
@@ -307,139 +315,157 @@ function D({ saving, food: t, onClose: i, onSave: a }) {
           }),
         ],
       });
-return w.jsx(ApexDialog,{message:error,onDismiss:i,title:t?"Edit food":"Add food",footer:            w.jsx(`button`, {
-              disabled:saving,onClick: u,
-              className: `press w-full rounded-xl gradient-hero py-3.5 font-bold text-primary-foreground`,
-              children: t ? `Save changes` : `Add food`,
-            }),
- children:w.jsxs("div",{className:"apex-body space-y-4",
+  return w.jsx(ApexDialog, {
+    message: error,
+    onDismiss: i,
+    title: t ? "Edit food" : "Add food",
+    footer: w.jsx(`button`, {
+      disabled: saving,
+      onClick: u,
+      className: `press w-full rounded-xl gradient-hero py-3.5 font-bold text-primary-foreground`,
+      children: t ? `Save changes` : `Add food`,
+    }),
+    children: w.jsxs("div", {
+      className: "apex-body space-y-4",
 
-
-
-
-
-
-
-
-
-
+      children: [
+        w.jsxs("div", {
+          className: "food-name-field",
           children: [
-            w.jsxs(`label`, {
-              className: `block`,
+            w.jsxs("label", {
+              className: "block",
               children: [
                 w.jsx(`span`, {
                   className: `text-[11px] font-medium text-muted-foreground`,
                   children: `Name (keep original language)`,
                 }),
-                w.jsx(`input`, {
-                  value: o.name,
-                  onChange: (e) => s((t) => ({ ...t, name: e.target.value })),
-                  dir: `auto`,
-                  className: `mt-1 w-full rounded-xl border bg-background px-3 py-2.5 outline-none focus:ring-2 focus:ring-ring`,
-                }),
-              ],
-            }),
-            w.jsxs(`div`, {
-              className: `block`,
-              children: [
-                w.jsxs(`label`, {
-                  className: `block`,
+                w.jsxs("div", {
+                  className: "food-name-input",
                   children: [
-                    w.jsx(`span`, {
-                      className: `text-[11px] font-medium text-muted-foreground`,
-                      children: `Category`,
-                    }),
-                    w.jsx(`select`, {
-                      value: o.category,
-                      onChange: (e) =>
-                        s((t) => ({ ...t, category: e.target.value })),
-                      className: `mt-1 w-full rounded-xl border bg-background px-3 py-2.5 outline-none focus:ring-2 focus:ring-ring`,
-                      children: n.map((e) =>
-                        w.jsx(`option`, { children: e }, e),
+                    o.icon &&
+                      o.icon !== "🍽️" &&
+                      w.jsx(
+                        "span",
+                        {
+                          "aria-hidden": true,
+                          className: "chosen-icon",
+                          children: foodIcon(o.icon),
+                        },
+                        o.icon,
                       ),
+                    w.jsx(`input`, {
+                      value: o.name,
+                      onChange: (e) =>
+                        s((t) => ({ ...t, name: e.target.value })),
+                      dir: `auto`,
+                      className: `mt-1 w-full rounded-xl border bg-background px-3 py-2.5 outline-none focus:ring-2 focus:ring-ring`,
                     }),
                   ],
                 }),
-                ],}),
- w.jsx(IconPicker,{name:o.name,value:o.icon,onSelect:entry=>s(old=>({...old,icon:entry.id,category:entry.group==="Supplements"&&old.category==="Other"?"Supplements":old.category}))}),w.jsxs(`div`, {
-              children: [
-                w.jsx(`p`, {
-                  className: `mb-2 text-sm font-bold`,
-                  children: `Macros (per 100g)`,
-                }),
-                w.jsxs(`div`, {
-                  className: `grid grid-cols-3 gap-2`,
-                  children: [
-                    d(`Calories`, `calories`, `kcal`),
-                    d(`Protein`, `protein`),
-                    d(`Carbs`, `carbs`),
-                    d(`Fat`, `fat`),
-                    d(`Fiber`, `fiber`),
-                    d(`Omega-3`, `omega3`),
-                  ],
-                }),
               ],
             }),
-            w.jsxs(`div`, {
-              children: [
-                w.jsx(`p`, {
-                  className: `mb-2 text-sm font-bold`,
-                  children: `Vitamins (per 100g)`,
-                }),
-                w.jsx(`div`, {
-                  className: `grid grid-cols-3 gap-2`,
-                  children: e.map((e) =>
-                    w.jsx(
-                      O,
-                      {
-                        label: e.label,
-                        unit: e.unit,
-                        value: c[e.key],
-                        onChange: (t) => l((n) => ({ ...n, [e.key]: t })),
-                      },
-                      e.key,
-                    ),
-                  ),
-                }),
-              ],
+            w.jsx(IconPicker, {
+              name: o.name,
+              value: o.icon,
+              onSelect: (entry) =>
+                s((old) => ({
+                  ...old,
+                  icon: entry.id,
+                  category:
+                    entry.group === "Supplements" && old.category === "Other"
+                      ? "Supplements"
+                      : old.category,
+                })),
             }),
-            w.jsxs(`div`, {
-              children: [
-                w.jsx(`p`, {
-                  className: `mb-2 text-sm font-bold`,
-                  children: `Minerals (per 100g)`,
-                }),
-                w.jsx(`div`, {
-                  className: `grid grid-cols-3 gap-2`,
-                  children: r.map((e) =>
-                    w.jsx(
-                      O,
-                      {
-                        label: e.label,
-                        unit: e.unit,
-                        value: c[e.key],
-                        onChange: (t) => l((n) => ({ ...n, [e.key]: t })),
-                      },
-                      e.key,
-                    ),
-                  ),
-                }),
-              ],
-            }),
-            t &&
-              w.jsx(`p`, {
-                className: `text-center text-xs text-muted-foreground`,
-                children: `Changes also update every past day that includes this food.`,
-              }),
-
-
-
-
-
           ],
         }),
-
-
+        w.jsxs("label", {
+          className: `block`,
+          children: [
+            w.jsx(`span`, {
+              className: `text-[11px] font-medium text-muted-foreground`,
+              children: `Category`,
+            }),
+            w.jsx(`select`, {
+              value: o.category,
+              onChange: (e) => s((t) => ({ ...t, category: e.target.value })),
+              className: `mt-1 w-full rounded-xl border bg-background px-3 py-2.5 outline-none focus:ring-2 focus:ring-ring`,
+              children: n.map((e) => w.jsx(`option`, { children: e }, e)),
+            }),
+          ],
+        }),
+        w.jsxs(`div`, {
+          children: [
+            w.jsx(`p`, {
+              className: `mb-2 text-sm font-bold`,
+              children: `Macros (per 100g)`,
+            }),
+            w.jsxs(`div`, {
+              className: `grid grid-cols-3 gap-2`,
+              children: [
+                d(`Calories`, `calories`, `kcal`),
+                d(`Protein`, `protein`),
+                d(`Carbs`, `carbs`),
+                d(`Fat`, `fat`),
+                d(`Fiber`, `fiber`),
+                d(`Omega-3`, `omega3`),
+              ],
+            }),
+          ],
+        }),
+        w.jsxs(`div`, {
+          children: [
+            w.jsx(`p`, {
+              className: `mb-2 text-sm font-bold`,
+              children: `Vitamins (per 100g)`,
+            }),
+            w.jsx(`div`, {
+              className: `grid grid-cols-3 gap-2`,
+              children: e.map((e) =>
+                w.jsx(
+                  O,
+                  {
+                    label: e.label,
+                    unit: e.unit,
+                    value: c[e.key],
+                    onChange: (t) => l((n) => ({ ...n, [e.key]: t })),
+                  },
+                  e.key,
+                ),
+              ),
+            }),
+          ],
+        }),
+        w.jsxs(`div`, {
+          children: [
+            w.jsx(`p`, {
+              className: `mb-2 text-sm font-bold`,
+              children: `Minerals (per 100g)`,
+            }),
+            w.jsx(`div`, {
+              className: `grid grid-cols-3 gap-2`,
+              children: r.map((e) =>
+                w.jsx(
+                  O,
+                  {
+                    label: e.label,
+                    unit: e.unit,
+                    value: c[e.key],
+                    onChange: (t) => l((n) => ({ ...n, [e.key]: t })),
+                  },
+                  e.key,
+                ),
+              ),
+            }),
+          ],
+        }),
+        t &&
+          w.jsx(`p`, {
+            className: `text-center text-xs text-muted-foreground`,
+            children: `Changes also update every past day that includes this food.`,
+          }),
+      ],
+    }),
   });
 }
 function O({ label: e, unit: t, value: n, onChange: r }) {

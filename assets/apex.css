@@ -352,84 +352,123 @@ html.dark {
   object-fit: contain;
   flex: none;
 }
-.icon-search {
-  display: flex;
-  gap: 10px;
-  margin-top: 5px;
+.food-name-field {
+  container-type: inline-size;
 }
-.selected-icon,
-.icon-search input {
-  border-radius: 12px;
-  background: var(--background);
-  border: 1px solid var(--input);
-  padding: 8px 12px;
+.food-name-input {
+  position: relative;
 }
-.selected-icon {
+.chosen-icon {
   display: grid;
   place-items: center;
-  padding: 0;
-  width: 46px;
-  height: 46px;
-  background: var(--muted);
-  border-color: var(--border);
-  font-size: 21px;
+  position: absolute;
+  left: 10px;
+  inset-block: 4px 0;
+  pointer-events: none;
+  font-size: 19px;
 }
-.icon-search input {
-  flex: 1;
-  min-width: 0;
-  font-size: 14px;
-}
-.icon-caption {
-  margin-top: 5px;
-  font-size: 12px;
-  color: var(--muted-foreground);
+.chosen-icon + input {
+  padding-left: 42px;
 }
 .icon-results {
-  margin-top: 10px;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
+  margin-top: 8px;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
 }
 .icon-results button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 3px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
   background: var(--card);
   border: 1px solid var(--border);
-  font-size: 11px;
-  line-height: 1.45;
-  font-weight: 600;
-  overflow-wrap: anywhere;
+  border-radius: 11px;
+  cursor: pointer;
 }
-.icon-results .food-glyph {
-  width: 32px;
-  height: 32px;
+.icon-results .food-glyph,
+.chosen-icon .food-glyph {
+  height: 22px;
+  width: 22px;
 }
-.icon-results button:hover,
-.icon-results button[aria-pressed="true"] {
-  background: var(--muted);
-  border-color: var(--primary);
-}
-.icon-results small {
-  color: var(--muted-foreground);
-}
-@media (max-width: 480px) {
+@container (max-width:444px) {
   .icon-results {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 248px;
+    gap: 6px;
   }
-  .icon-search input {
-    font-size: 16px;
-    padding-inline: 7px;
-  }
-}
-@media (max-width: 365px) {
-  .icon-search input::placeholder {
-    font-size: 12px;
+  .icon-results button {
+    width: 100%;
+    height: 42px;
   }
 }
+@media (hover: hover) {
+  .icon-results button:hover {
+    background: var(--muted);
+    border-color: var(--primary);
+  }
+}
+.icon-results button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--primary) 16%, var(--card));
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+@keyframes apex-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes apex-step {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes apex-choice {
+  from {
+    transform: scale(0.84);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .apex-layer:not(.check-layer)[open]::backdrop {
+    animation: apex-appear 0.15s ease-out;
+  }
+  .apex-layer:not(.check-layer)[open] .apex-frame {
+    animation: apex-appear 0.18s ease-out;
+  }
+  .apex-frame > :is(.apex-picker, .portion, .apex-body:has(.food-name-field)),
+  .apex-layer:not(.check-layer) .apex-frame > footer button {
+    animation: apex-step 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .icon-results {
+    animation: apex-appear 0.14s ease-out;
+  }
+  .icon-results button {
+    transition:
+      background-color 0.14s,
+      border-color 0.14s,
+      box-shadow 0.14s;
+  }
+  .icon-results button[aria-pressed="true"] img,
+  .chosen-icon {
+    animation: apex-choice 0.19s ease-out;
+  }
+}
+
 .dark .metric-choices input {
   accent-color: var(--metric);
 }
@@ -506,57 +545,6 @@ html.dark {
   flex: none;
 }
 
-.add-actions,
-.meal-receipt {
-  display: flex;
-  gap: 8px;
-  align-items: stretch;
-}
-.add-actions button {
-  flex: 1;
-  min-width: 0;
-  font-size: 14px;
-  line-height: 1.2;
-  padding: 13px 4px;
-}
-.meal-receipt > button {
-  padding: 6px 16px;
-  align-self: center;
-  font-size: 14px;
-  min-height: 40px;
-}
-.logged-list {
-  max-height: min(100px, 15dvh);
-  overflow-y: auto;
-  flex: 1;
-  overscroll-behavior: contain;
-  min-width: 0;
-}
-.logged-list > div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.logged-list span {
-  flex: 1;
-}
-.logged-list button {
-  flex: none;
-  color: var(--status-over);
-  font-size: 20px;
-  height: 32px;
-  width: 32px;
-}
-@container (max-height:410px) {
-  .logged-list {
-    max-height: 34px;
-  }
-  .add-actions button {
-    padding-block: 9px;
-  }
-}
 @media (hover: hover) {
   #app-scroll {
     scrollbar-gutter: stable;
@@ -601,11 +589,7 @@ html:not(.dark) .apex-frame input::placeholder {
 .dark [data-state="checked"][role="switch"] {
   background-color: var(--primary);
 }
-@media (max-width: 365px) {
-  .add-actions button {
-    font-size: 12px;
-  }
-}
+
 @media (max-width: 370px) {
   .flex:has(> input[type="date"][aria-label="From"]) {
     gap: 3px;
