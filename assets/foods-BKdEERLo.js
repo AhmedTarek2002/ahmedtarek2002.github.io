@@ -2,6 +2,11 @@ import { foodIcon } from "./apex-icons.js";
 import { IconPicker } from "./apex-picker.js";
 import { ApexDialog } from "./apex-dialog.js";
 import {
+  ProteinSourceField,
+  initialSource,
+  resolveSource,
+} from "./apex-protein.js";
+import {
   Gt as e,
   I as t,
   Vt as n,
@@ -247,6 +252,7 @@ function E() {
 }
 function D({ saving, food: t, onClose: i, onSave: a }) {
   const [error, setError] = C.useState("");
+  const [source, setSource] = C.useState(() => initialSource(t));
   let [o, s] = C.useState({
       name: t?.name ?? ``,
       category: t?.category ?? `Other`,
@@ -274,6 +280,9 @@ function D({ saving, food: t, onClose: i, onSave: a }) {
       setError("");
       let e = {};
       for (let [t, n] of Object.entries(c)) n !== `` && (e[t] = Number(n));
+      const protein = resolveSource(source, o);
+      if (protein.error) return setError(protein.error);
+      Object.assign(e, protein.micros);
       a(
         {
           name: o.name.trim(),
@@ -412,6 +421,11 @@ function D({ saving, food: t, onClose: i, onSave: a }) {
               ],
             }),
           ],
+        }),
+        w.jsx(ProteinSourceField, {
+          state: source,
+          form: o,
+          onChange: setSource,
         }),
         w.jsxs(`div`, {
           children: [

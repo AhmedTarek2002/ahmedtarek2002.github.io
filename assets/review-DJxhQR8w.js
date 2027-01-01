@@ -1,3 +1,4 @@
+import { ProteinCard } from "./apex-protein.js";
 import {
   $ as e,
   Bt as t,
@@ -731,7 +732,7 @@ G.jsxs(G.Fragment, {
               G.jsxs(`div`, {
                 className: `grid gap-4 lg:grid-cols-2 lg:items-start`,
                 children: [
-                  G.jsxs(`section`, {
+                  G.jsxs("div", { className: "space-y-4", children: [G.jsxs(`section`, {
                     className: `rounded-2xl border bg-card p-4 shadow-card`,
                     children: [
                       G.jsx(`h2`, {
@@ -797,6 +798,7 @@ G.jsxs(G.Fragment, {
                           }),
                     ],
                   }),
+                  G.jsx(ProteinCard, { logs: m, loading: h })] }),
                   G.jsxs(`section`, {
                     className: `rounded-2xl border bg-card p-4 shadow-card`,
                     children: [
